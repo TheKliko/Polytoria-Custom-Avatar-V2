@@ -1,2 +1,4 @@
 # Polytoria specific ignores
 .poly/
+
+.vscode/
