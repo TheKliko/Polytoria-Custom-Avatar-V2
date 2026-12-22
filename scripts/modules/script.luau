@@ -22,12 +22,12 @@ module.getCharacterMap = function (customAvatarFolder: Folder): table
         {
             part = customAvatarFolder:WaitChild("LeftArmPivot"),
             enum = Enums.CharacterAttachment.ShoulderLeft,
-            offset = Vector3.Zero
+            offset = Vector3.New(0.6, 0.25, 0)
         },
         {
             part = customAvatarFolder:WaitChild("RightArmPivot"),
             enum = Enums.CharacterAttachment.ShoulderRight,
-            offset = Vector3.Zero
+            offset = Vector3.New(-0.6, 0.25, 0)
         },
         {
             part = customAvatarFolder:WaitChild("LeftLegPivot"),
