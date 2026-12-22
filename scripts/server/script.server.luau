@@ -1,4 +1,6 @@
-local characterPivotOffsets: table = require(script.Parent:WaitChild("Module")).characterPivotOffsets
+local module: table = require(script.Parent:WaitChild("Module"))
+local getCharacterMap: table = module.getCharacterMap
+local updateCharacterPosition = module.updateCharacterPosition
 
 PlayerDefaults.AutoLoadAppearance = false
 PlayerDefaults.LoadAppearanceTools = false
@@ -24,57 +26,22 @@ function hideDefaultCharacter(player: Player)
 end
 
 function loadCustomCharacter(player: Player)
-    local customAvatarFolderHidden: Folder = Hidden:WaitChild("CustomAvatarV2")
-    local customAvatarFolderPlayer: Folder = customAvatarFolderHidden:Clone(player)
-    local map: table = {
-        {
-            part = customAvatarFolderPlayer:WaitChild("HeadPivot"),
-            enum = Enums.CharacterAttachment.Head
-        },
-        {
-            part = customAvatarFolderPlayer:WaitChild("TorsoPivot"),
-            enum = Enums.CharacterAttachment.UpperTorso
-        },
-        {
-            part = customAvatarFolderPlayer:WaitChild("LeftArmPivot"),
-            enum = Enums.CharacterAttachment.ShoulderLeft
-        },
-        {
-            part = customAvatarFolderPlayer:WaitChild("RightArmPivot"),
-            enum = Enums.CharacterAttachment.ShoulderRight
-        },
-        {
-            part = customAvatarFolderPlayer:WaitChild("LeftLegPivot"),
-            enum = Enums.CharacterAttachment.LegLeft
-        },
-        {
-            part = customAvatarFolderPlayer:WaitChild("RightLegPivot"),
-            enum = Enums.CharacterAttachment.LegRight
-        },
-    }
-    for k, v in ipairs(map) do
-        initCharacterPart(player.Character, v. characterPivotOffsets[k])
+    local customAvatarFolder: Folder = Hidden:WaitChild("CustomAvatarV2"):Clone(player)
+    local map: table = getCharacterMap(customAvatarFolder)
+    for _, data in ipairs(map) do
+        initCharacterPart(player.Character, data)
     end
 end
 
-function initCharacterPart(character: CharacterModel, data: table, pivotOffset: Vector3)
+function initCharacterPart(character: CharacterModel, data: table)
     local part: Part = data.part
-    local enum = data.enum
-
     part.LocalPosition = Vector3.Zero
     part.LocalRotation = Vector3.Zero
 
     local connection: PTSignalConnection
     connection = Hooks.Updated:Connect(function (delta)
-        local attachment: Dynamic = character:GetAttachment(enum)
-        if not attachment then
+        if not updateCharacterPosition(character, data) then
             connection:Disconnect()
-            return
         end
-        part.Position = attachment.Position
-          + attachment.Forward * pivotOffset.Z
-          + attachment.Up * pivotOffset.Y
-          + attachment.Right * pivotOffset.X
-        part.Rotation = attachment.Rotation
     end)
 end
