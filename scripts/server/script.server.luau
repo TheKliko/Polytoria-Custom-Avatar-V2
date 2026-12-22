@@ -28,6 +28,10 @@ Players.PlayerAdded:Connect(function (player)
             pcall(function ()
                 player.CustomAvatarV2.HeadPivot.Head.GUI3D.UILabel.Rotation = data
             end)
+        elseif command == "!setPaulyOpacity" then
+            pcall(function ()
+                setPlayerOpacity(player, data)
+            end)
         elseif command == "!setColor" then
             local dataSpaceIndex: number = data:find(" ")
             if not dataSpaceIndex then return end
@@ -48,14 +52,18 @@ end)
 
 function hideDefaultCharacter(player: Player)
     player:ClearAppearance()
+    setPlayerOpacity(player, 0)
+end
+
+function setPlayerOpacity(player: Player, opacity: number)
     local character: CharacterModel = player.Character
-    local COLOR_INVISIBLE: Color = Color.New(0, 0, 0, 0)
-    character.HeadColor = COLOR_INVISIBLE
-    character.TorsoColor = COLOR_INVISIBLE
-    character.LeftArmColor = COLOR_INVISIBLE
-    character.RightArmColor = COLOR_INVISIBLE
-    character.LeftLegColor = COLOR_INVISIBLE
-    character.RightLegColor = COLOR_INVISIBLE
+    local newColor: Color = Color.New(1, 0, 0, opacity)
+    character.HeadColor = newColor
+    character.TorsoColor = newColor
+    character.LeftArmColor = newColor
+    character.RightArmColor = newColor
+    character.LeftLegColor = newColor
+    character.RightLegColor = newColor
 end
 
 function loadCustomCharacter(player: Player)
