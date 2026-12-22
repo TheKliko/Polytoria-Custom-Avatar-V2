@@ -26,7 +26,7 @@ function hideDefaultCharacter(player: Player)
 end
 
 function loadCustomCharacter(player: Player)
-    local customAvatarFolder: Folder = Hidden:WaitChild("CustomAvatarV2"):Clone(player)
+    local customAvatarFolder: Folder = ServerHidden:WaitChild("CustomAvatarV2"):Clone(player)
     local map: table = getCharacterMap(customAvatarFolder)
     for _, data in ipairs(map) do
         initCharacterPart(player.Character, data)
