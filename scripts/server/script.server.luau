@@ -42,8 +42,6 @@ Players.PlayerAdded:Connect(function (player)
                     player.CustomAvatarV2[target.."Pivot"][target].Color = Color.FromHex(color)
                 end)
             end
-
-            --
         end
     end)
 end)
