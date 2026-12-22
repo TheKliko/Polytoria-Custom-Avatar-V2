@@ -16,7 +16,7 @@ end)
 function hideDefaultCharacter(player: Player)
     player:ClearAppearance()
     local character: CharacterModel = player.Character
-    local COLOR_INVISIBLE: Color = Color.New(0, 0, 0, 0.5)
+    local COLOR_INVISIBLE: Color = Color.New(0, 0, 0, 0)
     character.HeadColor = COLOR_INVISIBLE
     character.TorsoColor = COLOR_INVISIBLE
     character.LeftArmColor = COLOR_INVISIBLE
